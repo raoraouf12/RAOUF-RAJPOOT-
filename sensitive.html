@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaming Sensitivity Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .cyber-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        .cyber-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: #38bdf8;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+        }
+
+        .overlay-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.98);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .overlay-container.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 2px solid #38bdf8;
+            border-radius: 24px;
+            padding: 2.5rem;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            transform: scale(0.8);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 0 50px rgba(56, 189, 248, 0.15);
+        }
+
+        .overlay-container.active .modal-content {
+            transform: scale(1);
+        }
+
+        .stat-bar {
+            background: #334155;
+            height: 10px;
+            border-radius: 5px;
+            margin-top: 6px;
+            overflow: hidden;
+        }
+
+        .stat-progress {
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            height: 100%;
+            width: 0%;
+            transition: width 1.2s cubic-bezier(0.1, 0.5, 0.2, 1);
+        }
+
+        .glitch-text {
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .yt-btn {
+            background: #ff0000;
+            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.3);
+            transition: all 0.3s;
+        }
+
+        .yt-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 0, 0, 0.5);
+        }
+
+        .unlock-btn {
+            background: #22c55e;
+            display: none;
+        }
+
+        .brand-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .back-nav {
+            display: none;
+            cursor: pointer;
+            margin-bottom: 20px;
+            color: #38bdf8;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="py-12 text-center relative overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-blue-500/10 blur-[100px] -z-10"></div>
+        <h1 class="glitch-text text-4xl md:text-6xl font-bold text-blue-400 mb-2">Sensitivity Pro</h1>
+        <p id="subTitle" class="text-slate-400">Pehle apni Mobile Company select karein!</p>
+    </header>
+
+    <main class="container mx-auto px-6 pb-20">
+        <!-- Back Navigation -->
+        <div id="backNav" class="back-nav items-center gap-2" onclick="showBrands()">
+            <i class="fas fa-arrow-left"></i> Back to Brands
+        </div>
+
+        <!-- Brands Grid with Icons -->
+        <div id="brandGrid" class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <!-- Brand Cards -->
+            <div class="cyber-card p-8 rounded-2xl flex flex-col items-center justify-center text-center" onclick="showDevicesByBrand('apple')">
+                <i class="fab fa-apple brand-icon"></i>
+                <h3 class="text-lg font-bold">Apple</h3>
+            </div>
+            <div class="cyber-card p-8 rounded-2xl flex flex-col items-center justify-center text-center" onclick="showDevicesByBrand('samsung')">
+                <i class="fas fa-mobile-screen-button brand-icon"></i>
+                <h3 class="text-lg font-bold">Samsung</h3>
+            </div>
+            <div class="cyber-card p-8 rounded-2xl flex flex-col items-center justify-center text-center" onclick="showDevicesByBrand('rog')">
+                <i class="fas fa-gamepad brand-icon"></i>
+                <h3 class="text-lg font-bold">ROG Phone</h3>
+            </div>
+            <div class="cyber-card p-8 rounded-2xl flex flex-col items-center justify-center text-center" onclick="showDevicesByBrand('oneplus')">
+                <i class="fas fa-plus brand-icon"></i>
+                <h3 class="text-lg font-bold">OnePlus</h3>
+            </div>
+            <div class="cyber-card p-8 rounded-2xl flex flex-col items-center justify-center text-center" onclick="showDevicesByBrand('xiaomi')">
+                <i class="fas fa-m brand-icon"></i>
+                <h3 class="text-lg font-bold">Xiaomi</h3>
+            </div>
+            <div class="cyber-card p-8 rounded-2xl flex flex-col items-center justify-center text-center" onclick="showDevicesByBrand('realme')">
+                <i class="fas fa-bolt brand-icon"></i>
+                <h3 class="text-lg font-bold">Realme</h3>
+            </div>
+            <div class="cyber-card p-8 rounded-2xl flex flex-col items-center justify-center text-center" onclick="showDevicesByBrand('vivo')">
+                <i class="fas fa-v brand-icon"></i>
+                <h3 class="text-lg font-bold">Vivo</h3>
+            </div>
+            <div class="cyber-card p-8 rounded-2xl flex flex-col items-center justify-center text-center" onclick="showDevicesByBrand('others')">
+                <i class="fas fa-layer-group brand-icon"></i>
+                <h3 class="text-lg font-bold">Infinix/Tecno</h3>
+            </div>
+        </div>
+
+        <!-- Devices Grid -->
+        <div id="deviceGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 hidden">
+            <!-- JS dynamic content -->
+        </div>
+    </main>
+
+    <!-- STEP 1: Subscribe Popup -->
+    <div id="subscribeModal" class="overlay-container">
+        <div class="modal-content">
+            <div class="mb-6">
+                <div class="w-20 h-20 bg-red-500/10 rounded-full flex items-center justify-center mx-auto mb-4 border border-red-500/20">
+                    <i class="fab fa-youtube text-4xl text-red-500"></i>
+                </div>
+                <h2 class="glitch-text text-2xl text-white mb-2">Unlock Sensitivity</h2>
+                <p class="text-slate-400 mb-6">Aapko pehle mere YouTube channel ko subscribe karna hoga settings dekhne ke liye.</p>
+                
+                <a href="https://www.youtube.com/@Saqib242saqib" target="_blank" id="subLink" class="yt-btn inline-block w-full text-white font-bold py-3 rounded-xl mb-4">
+                    <i class="fab fa-youtube mr-2"></i> SUBSCRIBE NOW
+                </a>
+
+                <button id="unlockBtn" onclick="showSensitivity()" class="unlock-btn w-full text-white font-bold py-3 rounded-xl">
+                    <i class="fas fa-lock-open mr-2"></i> VIEW SENSITIVITY
+                </button>
+            </div>
+            <button onclick="closeAll()" class="text-slate-500 text-sm hover:text-white transition">Not now</button>
+        </div>
+    </div>
+
+    <!-- STEP 2: Sensitivity Details -->
+    <div id="detailsModal" class="overlay-container">
+        <div class="modal-content text-left">
+            <div class="flex justify-between items-center mb-6 border-b border-slate-700 pb-4">
+                <h2 id="modalDeviceName" class="glitch-text text-xl text-blue-400">Device</h2>
+                <button onclick="closeAll()" class="bg-slate-700 text-white px-4 py-1 rounded-full text-xs font-bold hover:bg-slate-600">Close</button>
+            </div>
+
+            <div class="space-y-6">
+                <div>
+                    <div class="flex justify-between mb-1">
+                        <span class="text-slate-300 font-semibold">General</span>
+                        <span id="genVal" class="text-blue-400 font-bold">0%</span>
+                    </div>
+                    <div class="stat-bar"><div id="genProgress" class="stat-progress"></div></div>
+                </div>
+                <div>
+                    <div class="flex justify-between mb-1">
+                        <span class="text-slate-300 font-semibold">Red Dot</span>
+                        <span id="redVal" class="text-blue-400 font-bold">0%</span>
+                    </div>
+                    <div class="stat-bar"><div id="redProgress" class="stat-progress"></div></div>
+                </div>
+                <div>
+                    <div class="flex justify-between mb-1">
+                        <span class="text-slate-300 font-semibold">2x Scope</span>
+                        <span id="sc2Val" class="text-blue-400 font-bold">0%</span>
+                    </div>
+                    <div class="stat-bar"><div id="sc2Progress" class="stat-progress"></div></div>
+                </div>
+                <div>
+                    <div class="flex justify-between mb-1">
+                        <span class="text-slate-300 font-semibold">4x Scope</span>
+                        <span id="sc4Val" class="text-blue-400 font-bold">0%</span>
+                    </div>
+                    <div class="stat-bar"><div id="sc4Progress" class="stat-progress"></div></div>
+                </div>
+                <div>
+                    <div class="flex justify-between mb-1">
+                        <span class="text-slate-300 font-semibold">Sniper Scope</span>
+                        <span id="sniperVal" class="text-blue-400 font-bold">0%</span>
+                    </div>
+                    <div class="stat-bar"><div id="sniperProgress" class="stat-progress"></div></div>
+                </div>
+
+                <div class="bg-blue-900/20 p-4 rounded-xl border border-blue-500/30 mt-4">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="text-[10px] text-blue-300 uppercase font-bold">DPI Setting</p>
+                            <p id="dpiVal" class="text-2xl font-bold">---</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-[10px] text-blue-300 uppercase font-bold">Button Size</p>
+                            <p id="btnSize" class="text-2xl font-bold text-green-400">---</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const devices = [
+            { brand: 'apple', name: "iPhone 15 Pro Max", general: 98, redDot: 95, scope2x: 90, scope4x: 88, sniper: 50, dpi: "Standard", btn: "45%" },
+            { brand: 'apple', name: "iPhone 15 Pro", general: 98, redDot: 92, scope2x: 88, scope4x: 85, sniper: 45, dpi: "Standard", btn: "45%" },
+            { brand: 'apple', name: "iPhone 14 Pro Max", general: 100, redDot: 94, scope2x: 88, scope4x: 85, sniper: 45, dpi: "Standard", btn: "42%" },
+            { brand: 'apple', name: "iPhone 13 Pro Max", general: 99, redDot: 92, scope2x: 86, scope4x: 82, sniper: 40, dpi: "Standard", btn: "48%" },
+            { brand: 'apple', name: "iPhone 12 Pro Max", general: 97, redDot: 90, scope2x: 85, scope4x: 80, sniper: 40, dpi: "Standard", btn: "50%" },
+            { brand: 'apple', name: "iPhone 11 Pro Max", general: 100, redDot: 95, scope2x: 92, scope4x: 90, sniper: 55, dpi: "Standard", btn: "52%" },
+            { brand: 'samsung', name: "Samsung S23 Ultra", general: 95, redDot: 88, scope2x: 84, scope4x: 80, sniper: 35, dpi: "580", btn: "46%" },
+            { brand: 'samsung', name: "Samsung S22 Ultra", general: 98, redDot: 90, scope2x: 85, scope4x: 82, sniper: 30, dpi: "550", btn: "48%" },
+            { brand: 'samsung', name: "Samsung S21 Ultra", general: 96, redDot: 85, scope2x: 82, scope4x: 78, sniper: 30, dpi: "520", btn: "50%" },
+            { brand: 'rog', name: "ROG Phone 7", general: 92, redDot: 90, scope2x: 88, scope4x: 85, sniper: 40, dpi: "480", btn: "40%" },
+            { brand: 'rog', name: "ROG Phone 6", general: 95, redDot: 92, scope2x: 90, scope4x: 88, sniper: 45, dpi: "500", btn: "42%" },
+            { brand: 'oneplus', name: "OnePlus 11", general: 96, redDot: 90, scope2x: 86, scope4x: 82, sniper: 35, dpi: "500", btn: "45%" },
+            { brand: 'xiaomi', name: "Xiaomi 13 Pro", general: 94, redDot: 89, scope2x: 85, scope4x: 80, sniper: 30, dpi: "520", btn: "48%" },
+            { brand: 'xiaomi', name: "Redmi Note 12 Pro", general: 100, redDot: 98, scope2x: 95, scope4x: 90, sniper: 60, dpi: "600", btn: "55%" },
+            { brand: 'xiaomi', name: "Poco F5", general: 99, redDot: 96, scope2x: 94, scope4x: 90, sniper: 55, dpi: "560", btn: "45%" },
+            { brand: 'realme', name: "Realme 11 Pro+", general: 97, redDot: 94, scope2x: 92, scope4x: 88, sniper: 50, dpi: "520", btn: "50%" },
+            { brand: 'vivo', name: "Vivo V27 Pro", general: 99, redDot: 95, scope2x: 90, scope4x: 85, sniper: 45, dpi: "580", btn: "48%" },
+            { brand: 'others', name: "Tecno Pova 5", general: 100, redDot: 95, scope2x: 92, scope4x: 88, sniper: 60, dpi: "580", btn: "55%" },
+            { brand: 'others', name: "Infinix Note 30", general: 100, redDot: 100, scope2x: 98, scope4x: 95, sniper: 65, dpi: "620", btn: "58%" }
+        ];
+
+        let currentDevice = null;
+        let isSubscribedClick = false;
+
+        function showDevicesByBrand(brandId) {
+            const brandDevices = devices.filter(d => d.brand === brandId);
+            const deviceGrid = document.getElementById('deviceGrid');
+            const brandGrid = document.getElementById('brandGrid');
+            const backNav = document.getElementById('backNav');
+            const subTitle = document.getElementById('subTitle');
+
+            subTitle.innerText = "Ab apna model select karein!";
+            brandGrid.classList.add('hidden');
+            deviceGrid.classList.remove('hidden');
+            backNav.classList.add('flex');
+            backNav.classList.remove('hidden');
+
+            deviceGrid.innerHTML = brandDevices.map(device => `
+                <div class="cyber-card p-8 rounded-3xl flex flex-col items-center justify-center text-center" onclick="handleCardClick('${device.name}')">
+                    <div class="w-16 h-16 bg-blue-500/10 rounded-full flex items-center justify-center mb-4 border border-blue-500/20">
+                        <i class="fas fa-mobile-alt text-2xl text-blue-400"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">${device.name}</h3>
+                    <span class="text-[10px] text-blue-400 uppercase tracking-widest font-bold bg-blue-500/10 px-3 py-1 rounded-full border border-blue-400/20">View Settings</span>
+                </div>
+            `).join('');
+        }
+
+        function showBrands() {
+            document.getElementById('brandGrid').classList.remove('hidden');
+            document.getElementById('deviceGrid').classList.add('hidden');
+            document.getElementById('backNav').classList.add('hidden');
+            document.getElementById('subTitle').innerText = "Pehle apni Mobile Company select karein!";
+        }
+
+        function handleCardClick(deviceName) {
+            currentDevice = devices.find(d => d.name === deviceName);
+            document.getElementById('subscribeModal').classList.add('active');
+            
+            document.getElementById('subLink').onclick = function() {
+                isSubscribedClick = true;
+                setTimeout(() => {
+                    document.getElementById('subLink').style.display = 'none';
+                    document.getElementById('unlockBtn').style.display = 'block';
+                }, 2000);
+            };
+        }
+
+        function showSensitivity() {
+            if (!isSubscribedClick) return;
+
+            const device = currentDevice;
+            document.getElementById('subscribeModal').classList.remove('active');
+            
+            setTimeout(() => {
+                const detailsModal = document.getElementById('detailsModal');
+                document.getElementById('modalDeviceName').innerText = device.name;
+                document.getElementById('genVal').innerText = device.general + "%";
+                document.getElementById('redVal').innerText = device.redDot + "%";
+                document.getElementById('sc2Val').innerText = device.scope2x + "%";
+                document.getElementById('sc4Val').innerText = device.scope4x + "%";
+                document.getElementById('sniperVal').innerText = (device.sniper || 50) + "%";
+                document.getElementById('dpiVal').innerText = device.dpi;
+                document.getElementById('btnSize').innerText = device.btn || "50%";
+
+                detailsModal.classList.add('active');
+
+                setTimeout(() => {
+                    document.getElementById('genProgress').style.width = device.general + "%";
+                    document.getElementById('redProgress').style.width = device.redDot + "%";
+                    document.getElementById('sc2Progress').style.width = device.scope2x + "%";
+                    document.getElementById('sc4Progress').style.width = device.scope4x + "%";
+                    document.getElementById('sniperProgress').style.width = (device.sniper || 50) + "%";
+                }, 300);
+            }, 400);
+        }
+
+        function closeAll() {
+            document.getElementById('subscribeModal').classList.remove('active');
+            document.getElementById('detailsModal').classList.remove('active');
+            
+            setTimeout(() => {
+                document.getElementById('subLink').style.display = 'inline-block';
+                document.getElementById('unlockBtn').style.display = 'none';
+                isSubscribedClick = false;
+                document.querySelectorAll('.stat-progress').forEach(bar => bar.style.width = "0%");
+            }, 500);
+        }
+    </script>
+</body>
+</html>
+
